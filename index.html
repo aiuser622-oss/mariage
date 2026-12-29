@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mariage d’Awa et Moussa</title>
+<meta name="claude:search" content="Invitation de mariage animée pour téléphone : enveloppe à ouvrir, lettre, date, vidéo des mariés et compte à rebours. Vert émeraude, ivoire et or.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--vert:#0f3d33;--fonce:#08261f;--ivoire:#fbf6ea;--or:#c9a45c;--rose:#e8b9ad;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--fonce)}
+body{background:var(--fonce);color:var(--ivoire);font:1.2rem/1.6 "Cormorant Garamond",Georgia,serif;text-align:center;overflow-x:hidden}
+body.ferme{overflow:hidden;height:100vh}
+h1,h2{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.2}
+h1{font-size:clamp(3.4rem,17vw,6rem);color:var(--or)}
+h2{font-size:2.8rem;margin-bottom:1.2rem}
+section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4rem 1.5rem;position:relative}
+
+#porte{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 40%,#175245,var(--fonce));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:opacity .8s 1.3s,visibility 0s 2.1s}
+.env{width:min(80vw,320px);aspect-ratio:3/2;position:relative;border:0;background:var(--ivoire);border-radius:6px;cursor:pointer;perspective:800px;box-shadow:0 25px 50px #0008;animation:flotte 3.5s ease-in-out infinite}
+.rabat{position:absolute;inset:0 0 40% 0;background:#eadfc4;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:2}
+.sceau{position:absolute;left:50%;top:60%;width:72px;height:72px;margin:-36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9cd8c,#9a7733);color:var(--fonce);font:2rem/72px "Great Vibes",cursive;z-index:3;transition:.5s;animation:pulse 1.8s infinite}
+.ouvert .rabat{transform:rotateX(180deg)}
+.ouvert .sceau{opacity:0;transform:scale(2) rotate(40deg)}
+#porte.ouvert{opacity:0;visibility:hidden}
+
+#accueil{background:radial-gradient(circle at 50% 30%,#175245,var(--vert) 70%)}
+.arche{border:1px solid var(--or);border-radius:200px 200px 8px 8px;outline:1px solid #c9a45c66;outline-offset:8px;padding:5rem 1rem 3rem;width:100%;max-width:360px}
+.et{font:italic 2rem "Cormorant Garamond",serif;color:var(--rose)}
+.bas{position:absolute;bottom:1.5rem;width:1px;height:50px;background:linear-gradient(transparent,var(--or));animation:descend 2s infinite}
+
+#lettre,#film{background:var(--ivoire);color:var(--vert)}
+.papier{max-width:420px;border:1px solid var(--or);padding:2.5rem 1.5rem;box-shadow:0 0 0 6px var(--ivoire),0 0 0 7px var(--or),0 20px 40px #0f3d3322}
+.papier p+p{margin-top:1rem}
+#date{background:var(--vert)}
+.jour{width:230px;height:230px;border-radius:50%;display:grid;place-content:center;position:relative;line-height:1.1;margin-bottom:2rem}
+.jour::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px dashed var(--or);animation:tourne 30s linear infinite}
+.jour strong{font-size:5.5rem;color:var(--or)}
+.bouton{display:inline-block;margin-top:1.5rem;padding:.7rem 1.8rem;border:1px solid var(--or);border-radius:40px;color:var(--ivoire);text-decoration:none;transition:.3s}
+.bouton:hover,.bouton:focus-visible{background:var(--or);color:var(--fonce)}
+.cadre{width:100%;max-width:340px;aspect-ratio:9/16;max-height:70svh;border-radius:200px 200px 10px 10px;overflow:hidden;border:4px solid var(--or);background:var(--vert);color:var(--ivoire);display:grid;place-items:center;position:relative}
+.cadre video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#compte{background:radial-gradient(circle at 50% 70%,#175245,var(--fonce) 70%)}
+.cases{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;width:100%;max-width:400px}
+.cases div{border:1px solid var(--or);border-radius:40px 40px 6px 6px;padding:1.2rem 0 .7rem;font-size:.95rem}
+.cases b{display:block;font-size:2.2rem;color:var(--or);font-variant-numeric:tabular-nums}
+.cases b.tic{animation:tic .5s}
+
+.voir{opacity:0;transform:translateY(40px) scale(.95);transition:1s cubic-bezier(.2,.7,.2,1)}
+.voir.la{opacity:1;transform:none}
+.petale{position:fixed;top:-20px;width:12px;height:16px;background:var(--rose);border-radius:100% 0 100% 0;pointer-events:none;z-index:10;opacity:.75;animation:chute linear infinite}
+@keyframes chute{to{transform:translate(60px,110vh) rotate(540deg)}}
+@keyframes flotte{50%{transform:translateY(-10px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #c9a45c33}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes descend{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}100%{opacity:0}}
+@keyframes tic{from{transform:translateY(-10px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petale{display:none}}
+</style>
+</head>
+<body class="ferme">
+
+<div id="porte">
+  <h2>Vous êtes invité</h2>
+  <button class="env" aria-label="Ouvrir l’invitation"><span class="rabat"></span><span class="sceau" id="sceau"></span></button>
+  <p>Touchez l’enveloppe pour l’ouvrir</p>
+</div>
+
+<section id="accueil">
+  <div class="arche">
+    <p>Nous nous marions</p>
+    <h1 data-c="mariee"></h1><div class="et">et</div><h1 data-c="marie"></h1>
+    <p data-c="dateTexte"></p>
+  </div>
+  <span class="bas"></span>
+</section>
+
+<section id="lettre"><div class="papier voir">
+  <h2>Chers proches</h2>
+  <p>C’est avec une immense joie que nous, <span data-c="mariee"></span> et <span data-c="marie"></span>, vous convions à la célébration de notre mariage.</p>
+  <p>Entourés de nos familles, nous serions honorés de partager ce moment avec vous.</p>
+  <p><em>Votre présence sera notre plus beau cadeau.</em></p>
+</div></section>
+
+<section id="date"><div class="voir">
+  <h2>Le grand jour</h2>
+  <div class="jour" style="margin-inline:auto"><span data-c="semaine"></span><strong data-c="numero"></strong><span data-c="mois"></span></div>
+  <p>à <span data-c="heure"></span></p>
+  <p data-c="lieu"></p>
+  <a class="bouton" id="carte" target="_blank" rel="noopener">Voir le lieu sur la carte</a>
+</div></section>
+
+<section id="film">
+  <h2 class="voir">Notre histoire</h2>
+  <div class="cadre voir" id="cadre"><p>Votre vidéo<br>apparaîtra ici</p></div>
+</section>
+
+<section id="compte"><div class="voir" style="width:100%;display:flex;flex-direction:column;align-items:center">
+  <h2 id="titreCompte">Plus que</h2>
+  <div class="cases"><div><b id="j"></b>jours</div><div><b id="h"></b>heures</div><div><b id="m"></b>min</div><div><b id="s"></b>sec</div></div>
+  <p style="margin-top:2rem">Avec tout notre amour</p>
+</div></section>
+
+<script>
+/* ===== CONFIGURATION : modifiez uniquement ici ===== */
+const CONFIG = {
+  mariee: "Awa",
+  marie: "Moussa",
+  date: "2027-04-17T16:00:00+00:00",   // année-mois-jour T heure (Dakar = +00:00)
+  lieu: "Dixieme Riao, Thies",
+  video: "",                           // ex. "video.mp4"
+  audio: "coran.mp3",                  // récitation du Coran
+  gps: "14.792019, -16.937543"                              // ex. "14.000000,-17.000000"
+};
+/* =================================================== */
+const d = new Date(CONFIG.date);
+const f = o => d.toLocaleDateString("fr-FR", {timeZone:"Africa/Dakar", ...o});
+const t = {...CONFIG,
+  semaine:f({weekday:"long"}), numero:f({day:"numeric"}), mois:f({month:"long",year:"numeric"}),
+  dateTexte:f({day:"numeric",month:"long",year:"numeric"}),
+  heure:d.toLocaleTimeString("fr-FR",{timeZone:"Africa/Dakar",hour:"2-digit",minute:"2-digit"}).replace(":"," h ")};
+document.querySelectorAll("[data-c]").forEach(e => e.textContent = t[e.dataset.c]);
+document.getElementById("sceau").textContent = CONFIG.mariee[0] + CONFIG.marie[0];
+document.getElementById("carte").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.gps || CONFIG.lieu);
+
+let video;
+if (CONFIG.video) {
+  video = document.createElement("video");
+  Object.assign(video, {src:CONFIG.video, controls:true, playsInline:true, loop:true});
+  document.getElementById("cadre").replaceChildren(video);
+}
+
+const son = new Audio(CONFIG.audio);
+const btn = document.createElement("button");
+btn.className = "bouton"; btn.hidden = true;
+btn.style.cssText = "position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:15;background:#08261f;font:inherit;cursor:pointer";
+document.body.append(btn);
+const maj = () => btn.textContent = son.paused ? "Écouter le Coran" : "Pause";
+son.onplay = () => { btn.hidden = false; maj(); if (video) video.pause(); };
+son.onpause = maj;
+btn.onclick = () => son.paused ? son.play() : son.pause();
+if (video) video.onplay = () => son.pause();
+
+const porte = document.getElementById("porte");
+porte.querySelector("button").onclick = () => {
+  porte.classList.add("ouvert");
+  if (CONFIG.audio) son.play().catch(() => {});
+  document.body.classList.remove("ferme");
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement("i");
+    p.className = "petale";
+    p.style.cssText = `left:${Math.random()*100}%;animation-duration:${7+Math.random()*8}s;animation-delay:${Math.random()*7}s`;
+    document.body.append(p);
+  }
+};
+
+const io = new IntersectionObserver(l => l.forEach(x => x.target.classList.toggle("la", x.isIntersecting)), {threshold:.15});
+document.querySelectorAll(".voir").forEach(e => io.observe(e));
+
+function tick() {
+  let r = Math.max(0, Math.floor((d - Date.now()) / 1000));
+  if (!r) document.getElementById("titreCompte").textContent = "C’est le grand jour";
+  [["j",86400],["h",3600],["m",60],["s",1]].forEach(([id,n]) => {
+    const e = document.getElementById(id), v = String(Math.floor(r/n)).padStart(2,"0");
+    r %= n;
+    if (e.textContent !== v) { e.textContent = v; e.classList.remove("tic"); void e.offsetWidth; e.classList.add("tic"); }
+  });
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
